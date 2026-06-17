@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>김다인 | Game Profile</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Jua&family=Orbitron:wght@500;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Jua", sans-serif;
+  background: linear-gradient(180deg, #001b3d, #003f88);
+  overflow-x: hidden;
+  color: white;
+}
+
+/* 배경 효과 */
+.bg {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: url("https://i.imgur.com/3ZQ3ZQp.png"); /* 게임 느낌 패턴 */
+  opacity: 0.15;
+  z-index: 0;
+  animation: moveBg 20s linear infinite;
+}
+
+@keyframes moveBg {
+  from { background-position: 0 0; }
+  to { background-position: 1000px 1000px; }
+}
+
+/* 상단 프로필 */
+.header {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 50px 20px 20px;
+}
+
+.title {
+  font-size: 3rem;
+  color: #4fc3ff;
+  text-shadow: 0 0 15px #4fc3ff;
+  font-family: "Orbitron";
+}
+
+.subtitle {
+  margin-top: 10px;
+  font-size: 1.1rem;
+  opacity: 0.8;
+}
+
+/* HP/EXP 바 */
+.status {
+  margin: 20px auto;
+  width: 300px;
+}
+
+.bar {
+  background: rgba(255,255,255,0.2);
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 10px 0;
+}
+
+.bar-fill {
+  height: 12px;
+  background: linear-gradient(90deg, #00c6ff, #0072ff);
+  width: 0%;
+  transition: 2s;
+}
+
+/* 카드 영역 */
+.container {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 30px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.card {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(79,195,255,0.3);
+  border-radius: 16px;
+  padding: 20px;
+  backdrop-filter: blur(10px);
+  transition: 0.3s;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 0 20px rgba(79,195,255,0.4);
+}
+
+.card h3 {
+  color: #4fc3ff;
+  margin-bottom: 10px;
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(79,195,255,0.2), transparent);
+  transform: rotate(25deg);
+  opacity: 0;
+  transition: 0.5s;
+}
+
+.card:hover::after {
+  opacity: 1;
+}
+
+/* 버튼 */
+.btn {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid #4fc3ff;
+  background: transparent;
+  color: #4fc3ff;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #4fc3ff;
+  color: black;
+}
+
+/* 팝업 */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+.modal-content {
+  background: #0a2a5e;
+  padding: 30px;
+  border-radius: 20px;
+  max-width: 400px;
+  text-align: center;
+  border: 1px solid #4fc3ff;
+}
+
+.close {
+  margin-top: 15px;
+  cursor: pointer;
+  color: #4fc3ff;
+}
+
+/* 하단 */
+footer {
+  text-align: center;
+  margin: 30px;
+  opacity: 0.6;
+  font-size: 0.8rem;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<div class="header">
+  <div class="title">김다인</div>
+  <div class="subtitle">냥코대전쟁 스타일 게임 프로필</div>
+
+  <div class="status">
+    <div>💙 HP</div>
+    <div class="bar"><div class="bar-fill" id="hp"></div></div>
+
+    <div>⚡ EXP</div>
+    <div class="bar"><div class="bar-fill" id="exp"></div></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="card" onclick="openModal('한 줄 소개','작다')">
+    <h3>👤 나를 한 줄로</h3>
+    <p>작다</p>
+  </div>
+
+  <div class="card" onclick="openModal('관심 분야','교육')">
+    <h3>📚 관심 분야</h3>
+    <p>교육</p>
+  </div>
+
+  <div class="card" onclick="openModal('취미','냥코대전쟁 하기')">
+    <h3>🎮 취미</h3>
+    <p>냥코대전쟁 하기</p>
+  </div>
+
+  <div class="card" onclick="openModal('좋아하는 것','냥코대전쟁')">
+    <h3>❤️ 좋아하는 것</h3>
+    <p>냥코대전쟁</p>
+  </div>
+
+  <div class="card" onclick="openModal('성격','웃기다')">
+    <h3>😆 성격</h3>
+    <p>웃기다</p>
+  </div>
+
+  <div class="card" onclick="openModal('꿈','똑똑해지기')">
+    <h3>🚀 목표</h3>
+    <p>똑똑해지기</p>
+  </div>
+
+</div>
+
+<!-- 모달 -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <h2 id="modalTitle"></h2>
+    <p id="modalText"></p>
+    <div class="close" onclick="closeModal()">닫기</div>
+  </div>
+</div>
+
+<footer>
+  © 2026 Kim Dain | Battle Cat Profile UI
+</footer>
+
+<script>
+// HP/EXP 애니메이션
+setTimeout(() => {
+  document.getElementById("hp").style.width = "85%";
+  document.getElementById("exp").style.width = "60%";
+}, 500);
+
+// 모달
+function openModal(title, text) {
+  document.getElementById("modalTitle").innerText = title;
+  document.getElementById("modalText").innerText = text;
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+// 배경 클릭 닫기
+window.onclick = function(e) {
+  if (e.target.className === "modal") {
+    closeModal();
+  }
+};
+</script>
+
+</body>
+</html>
